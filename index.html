@@ -1,0 +1,2224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cabros Ok — Portal Profesor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   TOKENS
+═══════════════════════════════════════════ */
+:root {
+  --verde:    #2DC98E;
+  --verde-d:  #1fa870;
+  --verde-bg: #e8faf3;
+  --azul:     #4A90E2;
+  --azul-d:   #2f73c7;
+  --azul-bg:  #ebf3ff;
+  --amarillo: #FFD166;
+  --amarillo-bg:#fff8e0;
+  --rojo:     #FF6B6B;
+  --rojo-bg:  #fff0f0;
+  --morado:   #9B6EFF;
+  --morado-bg:#f0e8ff;
+  --naranja:  #FF9A5C;
+  --bg:       #F4F7FF;
+  --sidebar:  #1E2340;
+  --sidebar-item: rgba(255,255,255,0.07);
+  --sidebar-active: rgba(74,144,226,0.25);
+  --blanco:   #FFFFFF;
+  --texto:    #1E2340;
+  --gris1:    #F0F2FA;
+  --gris2:    #8A96B8;
+  --border:   #E4E9F7;
+  --sombra:   0 2px 12px rgba(30,35,64,0.08);
+  --sombra-lg:0 8px 32px rgba(30,35,64,0.12);
+  --radius:   14px;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--texto);
+  min-height: 100vh;
+  display: flex;
+}
+
+/* ═══════════════════════════════════════════
+   SIDEBAR
+═══════════════════════════════════════════ */
+.sidebar {
+  width: 248px;
+  min-height: 100vh;
+  background: var(--sidebar);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0; left: 0;
+  z-index: 200;
+  transition: transform .3s;
+}
+
+.sidebar-logo {
+  padding: 24px 20px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.logo-box {
+  width: 38px; height: 38px;
+  background: linear-gradient(135deg, var(--verde), var(--azul));
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.logo-name {
+  font-family: 'Nunito', sans-serif;
+  font-size: 17px;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -0.3px;
+}
+.logo-name span { color: var(--verde); }
+.logo-role {
+  font-size: 10px;
+  color: rgba(255,255,255,0.45);
+  font-weight: 600;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  margin-top: 1px;
+}
+
+.sidebar-nav { padding: 12px 10px; flex: 1; }
+
+.nav-section-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 12px 10px 6px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin-bottom: 2px;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.65);
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+}
+.nav-item:hover { background: var(--sidebar-item); color: #fff; }
+.nav-item.active {
+  background: var(--sidebar-active);
+  color: #fff;
+  font-weight: 600;
+}
+.nav-item .ni-icon { font-size: 17px; width: 22px; text-align: center; flex-shrink: 0; }
+.nav-badge {
+  margin-left: auto;
+  background: var(--rojo);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 20px;
+}
+.nav-badge.verde { background: var(--verde); }
+.nav-badge.azul  { background: var(--azul); }
+
+.sidebar-user {
+  padding: 14px 16px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.su-avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--azul), var(--morado));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; color: #fff; font-weight: 800;
+  flex-shrink: 0;
+}
+.su-info { flex: 1; min-width: 0; }
+.su-name { font-size: 13px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.su-class { font-size: 11px; color: rgba(255,255,255,.45); margin-top: 1px; }
+.su-logout { font-size: 15px; color: rgba(255,255,255,.35); cursor: pointer; transition: color .2s; }
+.su-logout:hover { color: var(--rojo); }
+
+/* ═══════════════════════════════════════════
+   MAIN CONTENT
+═══════════════════════════════════════════ */
+.main {
+  margin-left: 248px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.topbar {
+  background: var(--blanco);
+  border-bottom: 1px solid var(--border);
+  padding: 0 32px;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.topbar-title { font-family: 'Nunito', sans-serif; font-size: 18px; font-weight: 900; color: var(--texto); }
+.topbar-sub   { font-size: 12px; color: var(--gris2); margin-top: 1px; }
+.topbar-actions { display: flex; align-items: center; gap: 12px; }
+.tb-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s;
+}
+.tb-btn-primary { background: var(--azul); color: #fff; }
+.tb-btn-primary:hover { background: var(--azul-d); }
+.tb-btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--texto); }
+.tb-btn-outline:hover { border-color: var(--azul); color: var(--azul); }
+.tb-notif {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  background: var(--gris1);
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  position: relative;
+  transition: background .2s;
+}
+.tb-notif:hover { background: var(--azul-bg); }
+.notif-dot {
+  position: absolute;
+  top: 6px; right: 7px;
+  width: 8px; height: 8px;
+  background: var(--rojo);
+  border-radius: 50%;
+  border: 2px solid #fff;
+}
+
+.content {
+  padding: 28px 32px 48px;
+  flex: 1;
+}
+
+/* ═══════════════════════════════════════════
+   PAGES
+═══════════════════════════════════════════ */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ═══════════════════════════════════════════
+   CARDS / UTILS
+═══════════════════════════════════════════ */
+.card {
+  background: var(--blanco);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  box-shadow: var(--sombra);
+}
+.card-title {
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--texto);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+.card-title small {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--gris2);
+  margin-left: auto;
+}
+
+.tag {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.tag-verde   { background: var(--verde-bg); color: var(--verde-d); }
+.tag-azul    { background: var(--azul-bg);  color: var(--azul-d); }
+.tag-rojo    { background: var(--rojo-bg);  color: #d03030; }
+.tag-amarillo{ background: var(--amarillo-bg); color: #a07000; }
+.tag-morado  { background: var(--morado-bg); color: #6b3fd4; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.section-title {
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--texto);
+}
+
+/* stat card */
+.stat-card {
+  background: var(--blanco);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  box-shadow: var(--sombra);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-left: 4px solid var(--azul);
+}
+.stat-card.verde  { border-left-color: var(--verde); }
+.stat-card.rojo   { border-left-color: var(--rojo); }
+.stat-card.amarillo { border-left-color: var(--amarillo); }
+.stat-icon { font-size: 26px; }
+.stat-num {
+  font-family: 'Nunito', sans-serif;
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--texto);
+  line-height: 1;
+}
+.stat-label { font-size: 12px; color: var(--gris2); font-weight: 500; margin-top: 3px; }
+
+/* tables */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+thead th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gris2);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--border);
+  background: var(--gris1);
+}
+thead th:first-child { border-radius: 8px 0 0 0; }
+thead th:last-child  { border-radius: 0 8px 0 0; }
+tbody tr { transition: background .15s; }
+tbody tr:hover { background: var(--bg); }
+tbody td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+tbody tr:last-child td { border-bottom: none; }
+
+/* inputs */
+.form-group { margin-bottom: 14px; }
+.form-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gris2);
+  text-transform: uppercase;
+  letter-spacing: .4px;
+  margin-bottom: 6px;
+}
+.form-control {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: var(--texto);
+  background: var(--blanco);
+  outline: none;
+  transition: border .2s;
+}
+.form-control:focus { border-color: var(--azul); box-shadow: 0 0 0 3px rgba(74,144,226,0.12); }
+select.form-control { cursor: pointer; }
+textarea.form-control { resize: vertical; min-height: 90px; line-height: 1.5; }
+
+.btn {
+  padding: 9px 18px;
+  border-radius: 9px;
+  border: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s;
+}
+.btn-verde   { background: var(--verde); color: #fff; }
+.btn-verde:hover { background: var(--verde-d); }
+.btn-azul    { background: var(--azul); color: #fff; }
+.btn-azul:hover { background: var(--azul-d); }
+.btn-rojo    { background: var(--rojo); color: #fff; }
+.btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--texto); }
+.btn-outline:hover { border-color: var(--azul); color: var(--azul); }
+.btn-sm { padding: 6px 12px; font-size: 12px; }
+
+/* nota pills */
+.nota-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px; height: 32px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.nota-pill.buena  { background: var(--verde-bg);   color: var(--verde-d); }
+.nota-pill.media  { background: var(--amarillo-bg); color: #a07000; }
+.nota-pill.mala   { background: var(--rojo-bg);     color: #d03030; }
+.nota-pill.vacia  { background: var(--gris1);       color: var(--gris2); }
+
+/* asistencia chips */
+.asist-chip {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 28px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: transform .15s;
+  font-weight: 700;
+}
+.asist-chip:hover { transform: scale(1.12); }
+.chip-P { background: var(--verde-bg); color: var(--verde-d); }
+.chip-A { background: var(--rojo-bg);  color: #d03030; }
+.chip-T { background: var(--amarillo-bg); color: #a07000; }
+.chip-? { background: var(--gris1); color: var(--gris2); }
+
+/* alumno avatar */
+.alu-avatar {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+/* progress bar */
+.progress-wrap { height: 8px; background: var(--gris1); border-radius: 10px; overflow: hidden; }
+.progress-bar  { height: 100%; border-radius: 10px; transition: width .6s ease; }
+
+/* tabs */
+.tabs { display: flex; gap: 4px; border-bottom: 2px solid var(--border); margin-bottom: 20px; }
+.tab-btn {
+  padding: 9px 16px;
+  border: none;
+  background: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gris2);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: color .2s, border-color .2s;
+}
+.tab-btn:hover { color: var(--azul); }
+.tab-btn.active { color: var(--azul); border-bottom-color: var(--azul); }
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* modal overlay */
+.modal-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(30,35,64,0.45);
+  z-index: 500;
+  align-items: center;
+  justify-content: center;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--blanco);
+  border-radius: 18px;
+  padding: 28px 30px;
+  width: 480px;
+  max-width: 96vw;
+  box-shadow: var(--sombra-lg);
+  animation: fadeUp .25s ease;
+}
+@keyframes fadeUp { from { opacity:0; transform: translateY(16px); } to { opacity:1; transform:none; } }
+.modal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 20px;
+}
+.modal-title { font-family:'Nunito',sans-serif; font-size:18px; font-weight:900; }
+.modal-close { font-size:20px; color:var(--gris2); cursor:pointer; background:none; border:none; line-height:1; }
+.modal-close:hover { color:var(--rojo); }
+
+/* toast */
+.toast {
+  position: fixed; bottom: 28px; right: 28px;
+  background: var(--texto);
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex; align-items: center; gap: 8px;
+  box-shadow: var(--sombra-lg);
+  z-index: 900;
+  opacity: 0; transform: translateY(10px);
+  transition: all .3s;
+  pointer-events: none;
+}
+.toast.show { opacity: 1; transform: none; }
+
+/* planificación semana */
+.plan-week { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.plan-day {
+  background: var(--blanco);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+}
+.plan-day-header {
+  padding: 10px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: #fff;
+}
+.plan-day-header.lun { background: var(--azul); }
+.plan-day-header.mar { background: var(--morado); }
+.plan-day-header.mie { background: var(--verde); }
+.plan-day-header.jue { background: var(--naranja); }
+.plan-day-header.vie { background: var(--rojo); }
+.plan-day-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.plan-item {
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform .15s;
+}
+.plan-item:hover { transform: scale(1.02); }
+.plan-item.prueba    { background:#fff0f0; color:#c03030; border-left:3px solid var(--rojo); }
+.plan-item.utiles    { background:#fff8e0; color:#a07000; border-left:3px solid var(--amarillo); }
+.plan-item.reunion   { background: var(--morado-bg); color:#6b3fd4; border-left:3px solid var(--morado); }
+.plan-item.actividad { background: var(--verde-bg); color:var(--verde-d); border-left:3px solid var(--verde); }
+.plan-item.contenido { background: var(--azul-bg); color:var(--azul-d); border-left:3px solid var(--azul); }
+.plan-item-icon { font-size:14px; flex-shrink:0; margin-top:1px; }
+.plan-add-btn {
+  width: 100%;
+  border: 1.5px dashed var(--border);
+  background: transparent;
+  border-radius: 8px;
+  padding: 7px;
+  font-size: 12px;
+  color: var(--gris2);
+  cursor: pointer;
+  transition: all .2s;
+}
+.plan-add-btn:hover { border-color: var(--azul); color: var(--azul); background: var(--azul-bg); }
+
+/* alumnos list en registro */
+.alumno-row {
+  display: grid;
+  grid-template-columns: 36px 1fr 120px 120px 80px;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+}
+.alumno-row:last-child { border-bottom: none; }
+.alumno-num { font-size: 12px; color: var(--gris2); font-weight: 700; text-align: center; }
+.alumno-name { font-size: 14px; font-weight: 600; }
+.alumno-name small { display:block; font-size:11px; color:var(--gris2); font-weight:500; }
+
+/* asistencia big row */
+.asist-row {
+  display: grid;
+  grid-template-columns: 36px 1fr repeat(5, 44px) 60px;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.asist-row:last-child { border-bottom: none; }
+
+/* mini calendar */
+.mini-cal {
+  display: grid;
+  grid-template-columns: repeat(7,1fr);
+  gap: 4px;
+  font-size: 11px;
+}
+.mc-head { text-align:center; font-weight:700; color:var(--gris2); padding:4px 0; }
+.mc-day {
+  text-align:center; padding: 6px 2px; border-radius:7px;
+  font-weight:600; cursor:pointer; transition: background .15s;
+}
+.mc-day:hover { background: var(--azul-bg); }
+.mc-day.today { background: var(--azul); color:#fff; }
+.mc-day.has-event { position: relative; }
+.mc-day.has-event::after {
+  content:'';
+  position:absolute; bottom:2px; left:50%; transform:translateX(-50%);
+  width:4px; height:4px; border-radius:50%; background:var(--rojo);
+}
+.mc-day.empty { cursor:default; }
+
+/* chip selector asistencia */
+.chip-selector { display:flex; gap:6px; }
+.chip-sel {
+  padding:5px 10px; border-radius:20px; font-size:12px; font-weight:700;
+  cursor:pointer; border:1.5px solid transparent; transition:all .15s;
+}
+.chip-sel.P { background:var(--verde-bg); color:var(--verde-d); border-color:var(--verde-bg); }
+.chip-sel.P.sel { border-color:var(--verde); box-shadow:0 0 0 2px rgba(45,201,142,0.2); }
+.chip-sel.A { background:var(--rojo-bg); color:#d03030; border-color:var(--rojo-bg); }
+.chip-sel.A.sel { border-color:var(--rojo); box-shadow:0 0 0 2px rgba(255,107,107,0.2); }
+.chip-sel.T { background:var(--amarillo-bg); color:#a07000; border-color:var(--amarillo-bg); }
+.chip-sel.T.sel { border-color:var(--amarillo); box-shadow:0 0 0 2px rgba(255,209,102,0.2); }
+
+/* resumen barra asistencia */
+.asis-mini { display:flex; height:8px; border-radius:20px; overflow:hidden; gap:2px; }
+.asis-mini-seg { height:100%; border-radius:20px; }
+
+/* search */
+.search-wrap { position:relative; }
+.search-wrap input {
+  padding-left: 36px;
+}
+.search-icon {
+  position:absolute; left:12px; top:50%; transform:translateY(-50%);
+  font-size:14px; color:var(--gris2);
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════
+     SIDEBAR
+════════════════════════════════════════════ -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-box">🎒</div>
+    <div>
+      <div class="logo-name">Cabros <span>Ok</span></div>
+      <div class="logo-role">Portal Profesor</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Principal</div>
+    <button class="nav-item active" onclick="goTo('dashboard',this)">
+      <span class="ni-icon">🏠</span> Inicio
+    </button>
+    <button class="nav-item" onclick="goTo('cursos',this)">
+      <span class="ni-icon">🏫</span> Mis cursos
+    </button>
+
+    <div class="nav-section-label">Registro</div>
+    <button class="nav-item" onclick="goTo('notas',this)">
+      <span class="ni-icon">📝</span> Ingresar notas
+    </button>
+    <button class="nav-item" onclick="goTo('asistencia',this)">
+      <span class="ni-icon">✅</span> Asistencia
+      <span class="nav-badge">Hoy</span>
+    </button>
+    <button class="nav-item" onclick="goTo('atrasos',this)">
+      <span class="ni-icon">⏰</span> Atrasos
+    </button>
+
+    <div class="nav-section-label">Planificación</div>
+    <button class="nav-item" onclick="goTo('planificacion',this)">
+      <span class="ni-icon">📅</span> Planificación semanal
+    </button>
+    <button class="nav-item" onclick="goTo('eventos',this)">
+      <span class="ni-icon">📌</span> Eventos y avisos
+      <span class="nav-badge azul">3</span>
+    </button>
+
+    <div class="nav-section-label">Reportes</div>
+    <button class="nav-item" onclick="goTo('reportes',this)">
+      <span class="ni-icon">📊</span> Resumen del curso
+    </button>
+  </nav>
+
+  <div class="sidebar-user">
+    <div class="su-avatar">P</div>
+    <div class="su-info">
+      <div class="su-name">Profesora Herrera</div>
+      <div class="su-class" id="su-class">5° Básico B</div>
+    </div>
+    <button class="su-logout" title="Cerrar sesión">⏻</button>
+  </div>
+</aside>
+
+<!-- ════════════════════════════════════════════
+     MAIN
+════════════════════════════════════════════ -->
+<div class="main">
+
+  <!-- TOPBAR -->
+  <header class="topbar" id="topbar">
+    <div>
+      <div class="topbar-title" id="topbar-title">Inicio</div>
+      <div class="topbar-sub" id="topbar-sub">Semana del 9 al 13 de junio, 2025</div>
+    </div>
+    <div class="topbar-actions">
+      <button class="tb-btn tb-btn-outline" onclick="goTo('planificacion', document.querySelector('[onclick*=planificacion]'))">+ Planificar semana</button>
+      <button class="tb-btn tb-btn-primary" onclick="openModal('modal-nota-rapida')">+ Nota rápida</button>
+      <button class="tb-notif" title="Notificaciones">
+        🔔<div class="notif-dot"></div>
+      </button>
+    </div>
+  </header>
+
+  <div class="content">
+
+    <!-- ══ PÁGINA: DASHBOARD ══ -->
+    <div class="page active" id="page-dashboard">
+
+      <div class="grid-4" style="margin-bottom:24px;">
+        <div class="stat-card verde">
+          <div class="stat-icon">👩‍🎓</div>
+          <div>
+            <div class="stat-num">32</div>
+            <div class="stat-label">Alumnos matriculados</div>
+          </div>
+        </div>
+        <div class="stat-card" style="border-left-color:var(--azul);">
+          <div class="stat-icon">✅</div>
+          <div>
+            <div class="stat-num">94%</div>
+            <div class="stat-label">Asistencia promedio</div>
+          </div>
+        </div>
+        <div class="stat-card amarillo">
+          <div class="stat-icon">📊</div>
+          <div>
+            <div class="stat-num">5.4</div>
+            <div class="stat-label">Promedio del curso</div>
+          </div>
+        </div>
+        <div class="stat-card rojo">
+          <div class="stat-icon">⚠️</div>
+          <div>
+            <div class="stat-num">4</div>
+            <div class="stat-label">Alertas de notas bajas</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="gap:20px;margin-bottom:20px;">
+
+        <!-- hoy -->
+        <div class="card">
+          <div class="card-title">📋 Registro de hoy — Viernes 13 Jun <small>5° Básico B</small></div>
+          <div style="display:flex;gap:12px;margin-bottom:14px;">
+            <div style="flex:1;background:var(--verde-bg);border-radius:10px;padding:12px;text-align:center;">
+              <div style="font-size:22px;font-weight:900;color:var(--verde-d);">29</div>
+              <div style="font-size:11px;color:var(--verde-d);font-weight:700;">Presentes</div>
+            </div>
+            <div style="flex:1;background:var(--rojo-bg);border-radius:10px;padding:12px;text-align:center;">
+              <div style="font-size:22px;font-weight:900;color:#d03030;">2</div>
+              <div style="font-size:11px;color:#d03030;font-weight:700;">Ausentes</div>
+            </div>
+            <div style="flex:1;background:var(--amarillo-bg);border-radius:10px;padding:12px;text-align:center;">
+              <div style="font-size:22px;font-weight:900;color:#a07000;">1</div>
+              <div style="font-size:11px;color:#a07000;font-weight:700;">Atrasos</div>
+            </div>
+          </div>
+          <button class="btn btn-azul" style="width:100%;" onclick="goTo('asistencia', document.querySelector('[onclick*=asistencia]'))">📋 Ir al registro completo</button>
+        </div>
+
+        <!-- próximos eventos -->
+        <div class="card">
+          <div class="card-title">📌 Esta semana <small><a href="#" onclick="goTo('eventos', document.querySelector('[onclick*=eventos]'));return false;" style="color:var(--azul);text-decoration:none;font-size:12px;">Ver todos →</a></small></div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;gap:12px;align-items:center;padding:10px;background:var(--rojo-bg);border-radius:10px;border-left:3px solid var(--rojo);">
+              <div style="text-align:center;min-width:36px;"><div style="font-size:18px;font-weight:900;">16</div><div style="font-size:9px;font-weight:700;color:var(--gris2);">JUN</div></div>
+              <div><div style="font-size:13px;font-weight:700;">📝 Prueba Historia caps. 5–6</div><div style="font-size:11px;color:var(--gris2);margin-top:2px;">5° Básico B — Primera hora</div></div>
+              <span class="tag tag-rojo" style="margin-left:auto;">Prueba</span>
+            </div>
+            <div style="display:flex;gap:12px;align-items:center;padding:10px;background:var(--morado-bg);border-radius:10px;border-left:3px solid var(--morado);">
+              <div style="text-align:center;min-width:36px;"><div style="font-size:18px;font-weight:900;">13</div><div style="font-size:9px;font-weight:700;color:var(--gris2);">JUN</div></div>
+              <div><div style="font-size:13px;font-weight:700;">🤝 Reunión de apoderados</div><div style="font-size:11px;color:var(--gris2);margin-top:2px;">18:30 hrs — Sala 5° Básico B</div></div>
+              <span class="tag tag-morado" style="margin-left:auto;">Reunión</span>
+            </div>
+            <div style="display:flex;gap:12px;align-items:center;padding:10px;background:var(--amarillo-bg);border-radius:10px;border-left:3px solid var(--amarillo);">
+              <div style="text-align:center;min-width:36px;"><div style="font-size:18px;font-weight:900;">17</div><div style="font-size:9px;font-weight:700;color:var(--gris2);">JUN</div></div>
+              <div><div style="font-size:13px;font-weight:700;">🎨 Útiles para taller arte</div><div style="font-size:11px;color:var(--gris2);margin-top:2px;">Traer cartulina y témperas</div></div>
+              <span class="tag tag-amarillo" style="margin-left:auto;">Útiles</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- alumnos con alertas -->
+      <div class="card">
+        <div class="card-title">🚨 Alumnos con alertas <small>Notas bajo 4.0 o asistencia crítica</small></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>#</th><th>Alumno</th><th>Asignatura</th><th>Nota</th><th>Asistencia</th><th>Acción</th>
+            </tr></thead>
+            <tbody>
+              <tr>
+                <td><span style="color:var(--gris2);font-weight:700;">01</span></td>
+                <td><div style="display:flex;align-items:center;gap:8px;"><div class="alu-avatar" style="background:#ffe0e0;">🧒</div><div><div style="font-weight:600;">Benjamín Ramos</div><div style="font-size:11px;color:var(--gris2);">Lista 1</div></div></div></td>
+                <td>Historia</td>
+                <td><span class="nota-pill mala">3.8</span></td>
+                <td><div><div style="font-size:12px;font-weight:700;color:var(--verde-d);">94%</div><div class="progress-wrap" style="width:80px;margin-top:3px;"><div class="progress-bar" style="width:94%;background:var(--verde);"></div></div></div></td>
+                <td><button class="btn btn-outline btn-sm">Ver ficha</button></td>
+              </tr>
+              <tr>
+                <td><span style="color:var(--gris2);font-weight:700;">08</span></td>
+                <td><div style="display:flex;align-items:center;gap:8px;"><div class="alu-avatar" style="background:#fff3d0;">👧</div><div><div style="font-weight:600;">Fernanda Castro</div><div style="font-size:11px;color:var(--gris2);">Lista 8</div></div></div></td>
+                <td>Matemáticas</td>
+                <td><span class="nota-pill mala">3.5</span></td>
+                <td><div><div style="font-size:12px;font-weight:700;color:#a07000;">82%</div><div class="progress-wrap" style="width:80px;margin-top:3px;"><div class="progress-bar" style="width:82%;background:var(--amarillo);"></div></div></div></td>
+                <td><button class="btn btn-outline btn-sm">Ver ficha</button></td>
+              </tr>
+              <tr>
+                <td><span style="color:var(--gris2);font-weight:700;">14</span></td>
+                <td><div style="display:flex;align-items:center;gap:8px;"><div class="alu-avatar" style="background:#d6f5ea;">🧑</div><div><div style="font-weight:600;">Tomás Vidal</div><div style="font-size:11px;color:var(--gris2);">Lista 14</div></div></div></td>
+                <td>Lenguaje</td>
+                <td><span class="nota-pill mala">3.9</span></td>
+                <td><div><div style="font-size:12px;font-weight:700;color:#d03030;">74%</div><div class="progress-wrap" style="width:80px;margin-top:3px;"><div class="progress-bar" style="width:74%;background:var(--rojo);"></div></div></div></td>
+                <td><button class="btn btn-outline btn-sm">Ver ficha</button></td>
+              </tr>
+              <tr>
+                <td><span style="color:var(--gris2);font-weight:700;">21</span></td>
+                <td><div style="display:flex;align-items:center;gap:8px;"><div class="alu-avatar" style="background:#ede0ff;">👦</div><div><div style="font-weight:600;">Diego Morales</div><div style="font-size:11px;color:var(--gris2);">Lista 21</div></div></div></td>
+                <td>Ciencias</td>
+                <td><span class="nota-pill mala">2.9</span></td>
+                <td><div><div style="font-size:12px;font-weight:700;color:#d03030;">68%</div><div class="progress-wrap" style="width:80px;margin-top:3px;"><div class="progress-bar" style="width:68%;background:var(--rojo);"></div></div></div></td>
+                <td><button class="btn btn-outline btn-sm">Ver ficha</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div><!-- /dashboard -->
+
+    <!-- ══ PÁGINA: NOTAS ══ -->
+    <div class="page" id="page-notas">
+      <div style="display:flex;gap:20px;align-items:flex-start;">
+
+        <!-- formulario izquierda -->
+        <div style="width:320px;flex-shrink:0;">
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-title">⚙️ Configurar evaluación</div>
+            <div class="form-group">
+              <label class="form-label">Asignatura</label>
+              <select class="form-control" id="notas-asignatura" onchange="cambiarAsignatura(this.value)">
+                <option value="matematicas">📘 Matemáticas</option>
+                <option value="historia" selected>🌍 Historia</option>
+                <option value="lenguaje">📗 Lenguaje</option>
+                <option value="ciencias">🧪 Ciencias</option>
+                <option value="ingles">🌐 Inglés</option>
+                <option value="edfisica">⚽ Ed. Física</option>
+                <option value="arte">🎨 Arte</option>
+                <option value="musica">🎵 Música</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Tipo de evaluación</label>
+              <select class="form-control">
+                <option>Prueba de unidad</option>
+                <option selected>Control de lectura</option>
+                <option>Trabajo práctico</option>
+                <option>Disertación</option>
+                <option>Tarea</option>
+                <option>Actividad en clases</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Descripción</label>
+              <input class="form-control" type="text" value="Control caps. 5 y 6">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Fecha</label>
+              <input class="form-control" type="date" value="2025-06-13">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Ponderación (%)</label>
+              <input class="form-control" type="number" value="20" min="1" max="100">
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">📊 Resumen de notas</div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;justify-content:space-between;font-size:13px;">
+                <span style="color:var(--gris2);">Promedio curso</span>
+                <strong style="color:var(--texto);" id="resumen-promedio">—</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;">
+                <span style="color:var(--gris2);">Nota más alta</span>
+                <strong style="color:var(--verde-d);" id="resumen-alta">—</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;">
+                <span style="color:var(--gris2);">Nota más baja</span>
+                <strong style="color:#d03030;" id="resumen-baja">—</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;">
+                <span style="color:var(--gris2);">Bajo 4.0</span>
+                <strong style="color:#d03030;" id="resumen-bajo4">—</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;">
+                <span style="color:var(--gris2);">Sin nota</span>
+                <strong style="color:var(--gris2);" id="resumen-sinnota">—</strong>
+              </div>
+            </div>
+            <div style="margin-top:16px;display:flex;flex-direction:column;gap:8px;">
+              <button class="btn btn-verde" style="width:100%;" onclick="guardarNotas()">💾 Guardar notas</button>
+              <button class="btn btn-outline" style="width:100%;">📤 Exportar a Excel</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- tabla de notas derecha -->
+        <div style="flex:1;">
+          <div class="card">
+            <div class="card-title" id="notas-card-title">
+              📝 Ingresar notas — Historia: Control caps. 5–6
+              <small>13 Jun 2025 · 5° Básico B</small>
+            </div>
+            <div style="display:flex;gap:10px;margin-bottom:16px;">
+              <div class="search-wrap" style="flex:1;">
+                <span class="search-icon">🔍</span>
+                <input class="form-control" type="text" placeholder="Buscar alumno...">
+              </div>
+              <button class="btn btn-outline btn-sm">⬇ Ordenar lista</button>
+              <button class="btn btn-outline btn-sm" onclick="fillAllNotes()">✨ Autocompletar</button>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead><tr>
+                  <th style="width:44px;">#</th>
+                  <th>Alumno</th>
+                  <th style="width:130px;">Nota (1.0 – 7.0)</th>
+                  <th>Observación</th>
+                  <th style="width:80px;">Estado</th>
+                </tr></thead>
+                <tbody id="notas-tbody">
+                  <!-- generado por JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /notas -->
+
+    <!-- ══ PÁGINA: ASISTENCIA ══ -->
+    <div class="page" id="page-asistencia">
+
+      <div class="grid-2" style="gap:20px;margin-bottom:20px;align-items:flex-start;">
+
+        <!-- controles izquierda -->
+        <div>
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-title">📅 Fecha y curso</div>
+            <div class="form-group">
+              <label class="form-label">Fecha</label>
+              <input class="form-control" type="date" value="2025-06-13" id="asist-fecha">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Curso</label>
+              <select class="form-control">
+                <option selected>5° Básico B</option>
+                <option>5° Básico A</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Asignatura / Bloque</label>
+              <select class="form-control">
+                <option selected>Historia (1ª hora)</option>
+                <option>Historia (2ª hora)</option>
+                <option>Recreo 1</option>
+                <option>Matemáticas</option>
+              </select>
+            </div>
+            <button class="btn btn-verde" style="width:100%;" onclick="guardarAsistencia()">💾 Guardar asistencia</button>
+          </div>
+
+          <div class="card">
+            <div class="card-title">📊 Resumen del día</div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:13px;color:var(--gris2);">Presentes</span>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <div class="progress-wrap" style="width:100px;"><div class="progress-bar" id="p-presente" style="width:91%;background:var(--verde);"></div></div>
+                  <strong style="font-size:13px;color:var(--verde-d);" id="n-presente">29</strong>
+                </div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:13px;color:var(--gris2);">Ausentes</span>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <div class="progress-wrap" style="width:100px;"><div class="progress-bar" id="p-ausente" style="width:6%;background:var(--rojo);"></div></div>
+                  <strong style="font-size:13px;color:#d03030;" id="n-ausente">2</strong>
+                </div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:13px;color:var(--gris2);">Atrasos</span>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <div class="progress-wrap" style="width:100px;"><div class="progress-bar" id="p-atraso" style="width:3%;background:var(--amarillo);"></div></div>
+                  <strong style="font-size:13px;color:#a07000;" id="n-atraso">1</strong>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:14px;padding:12px;background:var(--gris1);border-radius:10px;text-align:center;">
+              <div style="font-size:28px;font-weight:900;color:var(--texto);" id="pct-asistencia">94%</div>
+              <div style="font-size:11px;color:var(--gris2);font-weight:700;">ASISTENCIA DEL DÍA</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- lista alumnos -->
+        <div class="card">
+          <div class="card-title">
+            👩‍🎓 Lista de alumnos
+            <small>
+              <button class="btn btn-outline btn-sm" onclick="marcarTodos('P')">✅ Todos presentes</button>
+            </small>
+          </div>
+          <div id="asist-lista">
+            <!-- generado por JS -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- historial asistencia -->
+      <div class="card">
+        <div class="card-title">📋 Historial de asistencia — Semana del 9–13 Jun</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>#</th><th>Alumno</th>
+              <th>Lun 9</th><th>Mar 10</th><th>Mié 11</th><th>Jue 12</th><th>Vie 13</th>
+              <th>% Semana</th>
+            </tr></thead>
+            <tbody id="historial-tbody">
+              <!-- generado por JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div><!-- /asistencia -->
+
+    <!-- ══ PÁGINA: ATRASOS ══ -->
+    <div class="page" id="page-atrasos">
+      <div class="grid-2" style="gap:20px;align-items:flex-start;">
+
+        <!-- form atraso -->
+        <div>
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-title">⏰ Registrar atraso</div>
+            <div class="form-group">
+              <label class="form-label">Alumno</label>
+              <select class="form-control" id="atraso-alumno">
+                <option value="">— Seleccionar alumno —</option>
+                <option>Benjamín Ramos</option>
+                <option>Camila Torres</option>
+                <option>Diego Morales</option>
+                <option>Fernanda Castro</option>
+                <option>Gonzalo Ríos</option>
+                <option>Valentina Pérez</option>
+                <option>Tomás Vidal</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Fecha</label>
+              <input class="form-control" type="date" value="2025-06-13" id="atraso-fecha">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Hora de llegada</label>
+              <input class="form-control" type="time" value="08:17" id="atraso-hora">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Minutos de atraso</label>
+              <input class="form-control" type="number" value="17" min="1" id="atraso-minutos">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Motivo</label>
+              <select class="form-control" id="atraso-motivo">
+                <option>Sin justificación</option>
+                <option>Transporte</option>
+                <option>Trámite familiar</option>
+                <option>Médico</option>
+                <option>Otro (con justificación)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Observación (opcional)</label>
+              <textarea class="form-control" rows="2" placeholder="Llegó sin justificación..."></textarea>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-azul" style="flex:1;" onclick="addAtraso()">+ Registrar atraso</button>
+              <button class="btn btn-outline" style="flex:1;">🗑 Limpiar</button>
+            </div>
+          </div>
+
+          <!-- stats atrasos -->
+          <div class="card">
+            <div class="card-title">📊 Este mes</div>
+            <div style="display:flex;gap:10px;">
+              <div style="flex:1;background:var(--amarillo-bg);border-radius:10px;padding:14px;text-align:center;">
+                <div style="font-size:26px;font-weight:900;color:#a07000;">18</div>
+                <div style="font-size:11px;color:#a07000;font-weight:700;">Total atrasos</div>
+              </div>
+              <div style="flex:1;background:var(--rojo-bg);border-radius:10px;padding:14px;text-align:center;">
+                <div style="font-size:26px;font-weight:900;color:#d03030;">3</div>
+                <div style="font-size:11px;color:#d03030;font-weight:700;">Alumnos frecuentes</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- tabla atrasos -->
+        <div class="card">
+          <div class="card-title">⏰ Registro de atrasos — Junio 2025 <small>5° Básico B</small></div>
+          <div style="display:flex;gap:8px;margin-bottom:16px;">
+            <div class="search-wrap" style="flex:1;">
+              <span class="search-icon">🔍</span>
+              <input class="form-control" type="text" placeholder="Buscar alumno...">
+            </div>
+            <select class="form-control" style="width:140px;">
+              <option>Todos los motivos</option>
+              <option>Sin justificación</option>
+              <option>Transporte</option>
+              <option>Médico</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr>
+                <th>Alumno</th><th>Fecha</th><th>Llegada</th><th>Min.</th><th>Motivo</th><th>Acciones</th>
+              </tr></thead>
+              <tbody id="atrasos-tbody">
+                <!-- generado por JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /atrasos -->
+
+    <!-- ══ PÁGINA: PLANIFICACIÓN ══ -->
+    <div class="page" id="page-planificacion">
+
+      <!-- semana selector -->
+      <div class="card" style="margin-bottom:20px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <button class="btn btn-outline btn-sm">‹ Semana anterior</button>
+          <div style="text-align:center;">
+            <div style="font-family:'Nunito',sans-serif;font-size:17px;font-weight:900;">Semana del 9 al 13 de junio, 2025</div>
+            <div style="font-size:12px;color:var(--gris2);margin-top:2px;">5° Básico B · Semana 24 del año</div>
+          </div>
+          <button class="btn btn-outline btn-sm">Semana siguiente ›</button>
+        </div>
+      </div>
+
+      <!-- tipos de ítem -->
+      <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;">
+        <button class="btn btn-sm" style="background:var(--rojo-bg);color:#c03030;border:1px solid #ffc0c0;" onclick="openModal('modal-plan')">+ Prueba / evaluación</button>
+        <button class="btn btn-sm" style="background:var(--amarillo-bg);color:#a07000;border:1px solid #ffd0a0;" onclick="openModal('modal-plan')">+ Útiles escolares</button>
+        <button class="btn btn-sm" style="background:var(--morado-bg);color:#6b3fd4;border:1px solid #d0b0ff;" onclick="openModal('modal-plan')">+ Reunión de apoderados</button>
+        <button class="btn btn-sm" style="background:var(--verde-bg);color:var(--verde-d);border:1px solid #90e0c0;" onclick="openModal('modal-plan')">+ Actividad especial</button>
+        <button class="btn btn-sm" style="background:var(--azul-bg);color:var(--azul-d);border:1px solid #90c0f0;" onclick="openModal('modal-plan')">+ Contenido / objetivo</button>
+      </div>
+
+      <!-- grilla semanal -->
+      <div class="plan-week" id="plan-grid">
+
+        <!-- LUNES -->
+        <div class="plan-day">
+          <div class="plan-day-header lun">☀️ Lunes 9</div>
+          <div class="plan-day-body" id="plan-body-lun">
+            <div class="plan-item contenido"><span class="plan-item-icon">📘</span><span>Mat: Fracciones equivalentes</span></div>
+            <div class="plan-item contenido"><span class="plan-item-icon">🌍</span><span>Historia: Civilizaciones antiguas cap.5</span></div>
+            <div class="plan-item utiles"><span class="plan-item-icon">✏️</span><span>Traer regla y compás</span></div>
+            <button class="plan-add-btn" onclick="openModal('modal-plan');document.getElementById('plan-dia').value='lun'">+ Agregar</button>
+          </div>
+        </div>
+
+        <!-- MARTES -->
+        <div class="plan-day">
+          <div class="plan-day-header mar">🌤 Martes 10</div>
+          <div class="plan-day-body" id="plan-body-mar">
+            <div class="plan-item contenido"><span class="plan-item-icon">📗</span><span>Lenguaje: Comprensión lectora</span></div>
+            <div class="plan-item contenido"><span class="plan-item-icon">🧪</span><span>Ciencias: Sistema solar</span></div>
+            <button class="plan-add-btn" onclick="openModal('modal-plan');document.getElementById('plan-dia').value='mar'">+ Agregar</button>
+          </div>
+        </div>
+
+        <!-- MIÉRCOLES -->
+        <div class="plan-day">
+          <div class="plan-day-header mie">🌿 Miércoles 11</div>
+          <div class="plan-day-body" id="plan-body-mie">
+            <div class="plan-item contenido"><span class="plan-item-icon">📘</span><span>Mat: Fracciones – ejercicios</span></div>
+            <div class="plan-item actividad"><span class="plan-item-icon">🎨</span><span>Arte: Taller de pintura</span></div>
+            <div class="plan-item utiles"><span class="plan-item-icon">🖌️</span><span>Traer cartulina A3, témperas, pincel</span></div>
+            <button class="plan-add-btn" onclick="openModal('modal-plan');document.getElementById('plan-dia').value='mie'">+ Agregar</button>
+          </div>
+        </div>
+
+        <!-- JUEVES -->
+        <div class="plan-day">
+          <div class="plan-day-header jue">🍂 Jueves 12</div>
+          <div class="plan-day-body" id="plan-body-jue">
+            <div class="plan-item contenido"><span class="plan-item-icon">🌍</span><span>Historia: Repaso caps. 5 y 6</span></div>
+            <div class="plan-item contenido"><span class="plan-item-icon">🌐</span><span>Inglés: Vocabulary unit 4</span></div>
+            <div class="plan-item reunion"><span class="plan-item-icon">🤝</span><span>Reunión apoderados 18:30 hrs</span></div>
+            <button class="plan-add-btn" onclick="openModal('modal-plan');document.getElementById('plan-dia').value='jue'">+ Agregar</button>
+          </div>
+        </div>
+
+        <!-- VIERNES -->
+        <div class="plan-day">
+          <div class="plan-day-header vie">🏁 Viernes 13</div>
+          <div class="plan-day-body" id="plan-body-vie">
+            <div class="plan-item prueba"><span class="plan-item-icon">📝</span><span>PRUEBA Historia caps. 5–6 · 1ª hora</span></div>
+            <div class="plan-item contenido"><span class="plan-item-icon">📗</span><span>Lenguaje: Escritura creativa</span></div>
+            <div class="plan-item utiles"><span class="plan-item-icon">📏</span><span>Traer diccionario</span></div>
+            <button class="plan-add-btn" onclick="openModal('modal-plan');document.getElementById('plan-dia').value='vie'">+ Agregar</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- tabla útiles -->
+      <div class="card" style="margin-top:20px;">
+        <div class="card-title">🎒 Útiles y materiales pedidos esta semana</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Día</th><th>Asignatura</th><th>Material requerido</th><th>Alumnos notificados</th><th>Estado</th></tr></thead>
+            <tbody id="utiles-tbody">
+              <tr>
+                <td><strong>Lunes 9</strong></td>
+                <td><span class="tag tag-azul">Matemáticas</span></td>
+                <td>Regla y compás</td>
+                <td>32 / 32 ✅</td>
+                <td><span class="tag tag-verde">Enviado</span></td>
+              </tr>
+              <tr>
+                <td><strong>Miércoles 11</strong></td>
+                <td><span class="tag" style="background:#ffecd6;color:#c05000;">Arte</span></td>
+                <td>Cartulina A3, témperas, pincel</td>
+                <td>32 / 32 ✅</td>
+                <td><span class="tag tag-verde">Enviado</span></td>
+              </tr>
+              <tr>
+                <td><strong>Viernes 13</strong></td>
+                <td><span class="tag tag-verde">Lenguaje</span></td>
+                <td>Diccionario</td>
+                <td>30 / 32 ⚠️</td>
+                <td><span class="tag tag-amarillo">Pendiente</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div><!-- /planificacion -->
+
+    <!-- ══ PÁGINA: EVENTOS ══ -->
+    <div class="page" id="page-eventos">
+      <div class="grid-2" style="gap:20px;align-items:flex-start;">
+
+        <!-- form nuevo evento -->
+        <div class="card">
+          <div class="card-title">📌 Crear nuevo evento / aviso</div>
+          <div class="form-group">
+            <label class="form-label">Tipo</label>
+            <select class="form-control" id="ev-tipo">
+              <option value="prueba">📝 Prueba / evaluación</option>
+              <option value="reunion">🤝 Reunión de apoderados</option>
+              <option value="utiles">🎒 Útiles escolares</option>
+              <option value="actividad">🎨 Actividad especial</option>
+              <option value="feriado">🏖️ Feriado / no hay clases</option>
+              <option value="aviso">📢 Aviso general</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Título</label>
+            <input class="form-control" type="text" placeholder="ej. Prueba de Matemáticas unidad 3" id="ev-titulo">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Fecha</label>
+            <input class="form-control" type="date" value="2025-06-16" id="ev-fecha">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Hora (opcional)</label>
+            <input class="form-control" type="time" id="ev-hora">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Descripción</label>
+            <textarea class="form-control" rows="3" placeholder="Descripción detallada del evento o aviso para los apoderados..." id="ev-desc"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Notificar a</label>
+            <select class="form-control">
+              <option>Apoderados de 5° Básico B</option>
+              <option>Apoderados de 5° Básico A y B</option>
+              <option>Todo el colegio</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-azul" style="flex:1;" onclick="addEvento()">📤 Publicar aviso</button>
+            <button class="btn btn-outline">Vista previa</button>
+          </div>
+        </div>
+
+        <!-- listado eventos -->
+        <div>
+          <div class="section-header" style="margin-bottom:12px;">
+            <div class="section-title">📅 Próximos eventos</div>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-outline btn-sm">Todo</button>
+              <button class="btn btn-sm" style="background:var(--rojo-bg);color:#c03030;">Pruebas</button>
+              <button class="btn btn-sm" style="background:var(--morado-bg);color:#6b3fd4;">Reuniones</button>
+            </div>
+          </div>
+          <div id="eventos-lista" style="display:flex;flex-direction:column;gap:10px;">
+            <!-- generado por JS -->
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /eventos -->
+
+    <!-- ══ PÁGINA: CURSOS ══ -->
+    <div class="page" id="page-cursos">
+      <div class="grid-2" style="gap:20px;">
+        <div class="card" style="cursor:pointer;border:2px solid var(--azul);" onclick="seleccionarCurso('5b');goTo('dashboard', document.querySelector('[onclick*=dashboard]'))">
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
+            <div style="width:52px;height:52px;background:var(--azul-bg);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;">🏫</div>
+            <div>
+              <div style="font-family:'Nunito',sans-serif;font-size:18px;font-weight:900;">5° Básico B</div>
+              <div style="font-size:12px;color:var(--gris2);">Curso principal · Jefatura</div>
+            </div>
+            <span class="tag tag-azul" style="margin-left:auto;">Activo</span>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <div style="flex:1;background:var(--gris1);border-radius:8px;padding:10px;text-align:center;">
+              <div style="font-weight:900;font-size:18px;">32</div>
+              <div style="font-size:10px;color:var(--gris2);font-weight:700;">alumnos</div>
+            </div>
+            <div style="flex:1;background:var(--gris1);border-radius:8px;padding:10px;text-align:center;">
+              <div style="font-weight:900;font-size:18px;color:var(--verde-d);">94%</div>
+              <div style="font-size:10px;color:var(--gris2);font-weight:700;">asistencia</div>
+            </div>
+            <div style="flex:1;background:var(--gris1);border-radius:8px;padding:10px;text-align:center;">
+              <div style="font-weight:900;font-size:18px;">5.4</div>
+              <div style="font-size:10px;color:var(--gris2);font-weight:700;">promedio</div>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="cursor:pointer;" onclick="seleccionarCurso('7a');showToast('📚 Cargando 7° Básico A...')">
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
+            <div style="width:52px;height:52px;background:var(--morado-bg);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;">📚</div>
+            <div>
+              <div style="font-family:'Nunito',sans-serif;font-size:18px;font-weight:900;">7° Básico A</div>
+              <div style="font-size:12px;color:var(--gris2);">Historia y Geografía</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <div style="flex:1;background:var(--gris1);border-radius:8px;padding:10px;text-align:center;"><div style="font-weight:900;font-size:18px;">28</div><div style="font-size:10px;color:var(--gris2);font-weight:700;">alumnos</div></div>
+            <div style="flex:1;background:var(--gris1);border-radius:8px;padding:10px;text-align:center;"><div style="font-weight:900;font-size:18px;color:var(--verde-d);">91%</div><div style="font-size:10px;color:var(--gris2);font-weight:700;">asistencia</div></div>
+            <div style="flex:1;background:var(--gris1);border-radius:8px;padding:10px;text-align:center;"><div style="font-weight:900;font-size:18px;">5.6</div><div style="font-size:10px;color:var(--gris2);font-weight:700;">promedio</div></div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /cursos -->
+
+    <!-- ══ PÁGINA: REPORTES ══ -->
+    <div class="page" id="page-reportes">
+      <div class="grid-2" style="gap:20px;margin-bottom:20px;">
+        <div class="card">
+          <div class="card-title">📊 Distribución de notas</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+                <span>6.0 – 7.0 (Excelente)</span><strong style="color:var(--verde-d);">8 alumnos (25%)</strong>
+              </div>
+              <div class="progress-wrap"><div class="progress-bar" style="width:25%;background:var(--verde);"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+                <span>5.0 – 5.9 (Bueno)</span><strong style="color:var(--azul-d);">14 alumnos (44%)</strong>
+              </div>
+              <div class="progress-wrap"><div class="progress-bar" style="width:44%;background:var(--azul);"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+                <span>4.0 – 4.9 (Suficiente)</span><strong style="color:#a07000;">6 alumnos (19%)</strong>
+              </div>
+              <div class="progress-wrap"><div class="progress-bar" style="width:19%;background:var(--amarillo);"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+                <span>1.0 – 3.9 (Insuficiente)</span><strong style="color:#d03030;">4 alumnos (12%)</strong>
+              </div>
+              <div class="progress-wrap"><div class="progress-bar" style="width:12%;background:var(--rojo);"></div></div>
+            </div>
+          </div>
+          <div style="margin-top:16px;padding:12px;background:var(--gris1);border-radius:10px;text-align:center;">
+            <span style="font-size:13px;color:var(--gris2);">Promedio general del curso:</span>
+            <span style="font-size:22px;font-weight:900;margin-left:10px;">5.4</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">✅ Asistencia por semana</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>Semana 20 (5–9 May)</span><strong>92%</strong></div>
+              <div class="progress-wrap"><div class="progress-bar" style="width:92%;background:var(--verde);"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>Semana 21 (12–16 May)</span><strong>88%</strong></div>
+              <div class="progress-wrap"><div class="progress-bar" style="width:88%;background:var(--verde);"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>Semana 22 (19–23 May)</span><strong>95%</strong></div>
+              <div class="progress-wrap"><div class="progress-bar" style="width:95%;background:var(--verde);"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>Semana 23 (26–30 May)</span><strong>91%</strong></div>
+              <div class="progress-wrap"><div class="progress-bar" style="width:91%;background:var(--verde);"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>Semana 24 (9–13 Jun)</span><strong style="color:var(--verde-d);">94%</strong></div>
+              <div class="progress-wrap"><div class="progress-bar" style="width:94%;background:var(--azul);"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">📋 Ranking notas por asignatura</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Asignatura</th><th>Promedio curso</th><th>Nota más alta</th><th>Nota más baja</th><th>Bajo 4.0</th><th>Estado</th></tr></thead>
+            <tbody>
+              <tr><td><span class="tag tag-azul">📘 Matemáticas</span></td><td><strong>5.6</strong></td><td><span class="nota-pill buena">7.0</span></td><td><span class="nota-pill mala">3.5</span></td><td>1</td><td><span class="tag tag-verde">Normal</span></td></tr>
+              <tr><td><span class="tag tag-verde">📗 Lenguaje</span></td><td><strong>5.4</strong></td><td><span class="nota-pill buena">6.8</span></td><td><span class="nota-pill mala">3.9</span></td><td>1</td><td><span class="tag tag-verde">Normal</span></td></tr>
+              <tr><td><span class="tag tag-amarillo">🧪 Ciencias</span></td><td><strong>4.9</strong></td><td><span class="nota-pill buena">6.5</span></td><td><span class="nota-pill mala">2.9</span></td><td>2</td><td><span class="tag tag-rojo">⚠️ Atención</span></td></tr>
+              <tr><td><span class="tag tag-morado">🌍 Historia</span></td><td><strong>5.1</strong></td><td><span class="nota-pill buena">7.0</span></td><td><span class="nota-pill mala">3.8</span></td><td>1</td><td><span class="tag tag-verde">Normal</span></td></tr>
+              <tr><td><span style="background:#d6fff7;color:#009070;" class="tag">🌐 Inglés</span></td><td><strong>5.8</strong></td><td><span class="nota-pill buena">7.0</span></td><td><span class="nota-pill media">4.5</span></td><td>0</td><td><span class="tag tag-verde">Bueno</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div><!-- /reportes -->
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<!-- ════════════════════════════════════════════
+     MODALES
+════════════════════════════════════════════ -->
+
+<!-- Modal: nota rápida -->
+<div class="modal-overlay" id="modal-nota-rapida">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">📝 Nota rápida</div>
+      <button class="modal-close" onclick="closeModal('modal-nota-rapida')">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Alumno</label>
+      <select class="form-control"><option>Benjamín Ramos</option><option>Camila Torres</option><option>Diego Morales</option></select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Asignatura</label>
+      <select class="form-control"><option>Historia</option><option>Matemáticas</option><option>Lenguaje</option></select>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <div class="form-group" style="flex:1;">
+        <label class="form-label">Nota</label>
+        <input class="form-control" type="number" min="1" max="7" step="0.1" value="5.5">
+      </div>
+      <div class="form-group" style="flex:1;">
+        <label class="form-label">Fecha</label>
+        <input class="form-control" type="date" value="2025-06-13">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Tipo</label>
+      <select class="form-control"><option>Prueba</option><option>Control</option><option>Tarea</option><option>Trabajo</option></select>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:4px;">
+      <button class="btn btn-verde" style="flex:1;" onclick="closeModal('modal-nota-rapida');showToast('✅ Nota guardada')">Guardar nota</button>
+      <button class="btn btn-outline" style="flex:1;" onclick="closeModal('modal-nota-rapida')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: planificación -->
+<div class="modal-overlay" id="modal-plan">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">📅 Agregar a la semana</div>
+      <button class="modal-close" onclick="closeModal('modal-plan')">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Día</label>
+      <select class="form-control" id="plan-dia"><option value="lun">Lunes 9</option><option value="mar">Martes 10</option><option value="mie">Miércoles 11</option><option value="jue">Jueves 12</option><option value="vie">Viernes 13</option></select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Tipo</label>
+      <select class="form-control" id="plan-tipo">
+        <option value="prueba">📝 Prueba / evaluación</option>
+        <option value="utiles">🎒 Útiles escolares</option>
+        <option value="reunion">🤝 Reunión de apoderados</option>
+        <option value="actividad">🎨 Actividad especial</option>
+        <option value="contenido">📚 Contenido / objetivo</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Descripción</label>
+      <input class="form-control" type="text" placeholder="ej. Traer cartulina y tijeras" id="plan-desc">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Asignatura (opcional)</label>
+      <select class="form-control" id="plan-asignatura">
+        <option value="">— General —</option>
+        <option>Matemáticas</option><option>Lenguaje</option><option>Historia</option>
+        <option>Ciencias</option><option>Inglés</option><option>Arte</option><option>Música</option><option>Ed. Física</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Hora (si aplica)</label>
+      <input class="form-control" type="time" id="plan-hora">
+    </div>
+    <div style="display:flex;gap:10px;margin-top:4px;">
+      <button class="btn btn-azul" style="flex:1;" onclick="agregarPlanItem()">Agregar</button>
+      <button class="btn btn-outline" style="flex:1;" onclick="closeModal('modal-plan')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <span id="toast-icon">✅</span>
+  <span id="toast-msg">Guardado</span>
+</div>
+
+<script>
+/* ═══════════════════════════════════════
+   DATOS
+═══════════════════════════════════════ */
+const ALUMNOS = [
+  { n:1,  nombre:'Aguilera Torres, Sofía',    emo:'👧', color:'#fff3d0' },
+  { n:2,  nombre:'Álvarez Soto, Matías',      emo:'🧒', color:'#d6e8ff' },
+  { n:3,  nombre:'Barrera Cruz, Valentina',   emo:'👧', color:'#ede0ff' },
+  { n:4,  nombre:'Bustos Reyes, Felipe',      emo:'🧑', color:'#d6f5ea' },
+  { n:5,  nombre:'Cárdenas Mora, Isidora',    emo:'👧', color:'#ffe0e0' },
+  { n:6,  nombre:'Castro Núñez, Fernanda',    emo:'👧', color:'#fff3d0' },
+  { n:7,  nombre:'Contreras Vega, Ignacio',   emo:'🧒', color:'#d6e8ff' },
+  { n:8,  nombre:'Espinoza Rivas, Catalina',  emo:'👧', color:'#ede0ff' },
+  { n:9,  nombre:'Figueroa León, Joaquín',    emo:'🧒', color:'#d6f5ea' },
+  { n:10, nombre:'González Arce, Amanda',     emo:'👧', color:'#ffe0e0' },
+  { n:11, nombre:'Herrera Pinto, Tomás',      emo:'🧒', color:'#fff3d0' },
+  { n:12, nombre:'Jiménez Robles, Antonia',   emo:'👧', color:'#d6e8ff' },
+  { n:13, nombre:'Lagos Cid, Sebastián',      emo:'🧒', color:'#ede0ff' },
+  { n:14, nombre:'Lara Fuentes, Javiera',     emo:'👧', color:'#d6f5ea' },
+  { n:15, nombre:'López Bravo, Emilio',       emo:'🧒', color:'#ffe0e0' },
+  { n:16, nombre:'Martínez Sáenz, Renata',    emo:'👧', color:'#fff3d0' },
+  { n:17, nombre:'Mendoza Gil, Bruno',        emo:'🧒', color:'#d6e8ff' },
+  { n:18, nombre:'Miranda Torres, Catalina',  emo:'👧', color:'#ede0ff' },
+  { n:19, nombre:'Molina Salas, Bastián',     emo:'🧒', color:'#d6f5ea' },
+  { n:20, nombre:'Morales Díaz, Diego',       emo:'🧒', color:'#ffe0e0' },
+  { n:21, nombre:'Muñoz Herrera, Florencia',  emo:'👧', color:'#fff3d0' },
+  { n:22, nombre:'Navarro Ruiz, Agustín',     emo:'🧒', color:'#d6e8ff' },
+  { n:23, nombre:'Olivares Vidal, Valentina', emo:'👧', color:'#ede0ff' },
+  { n:24, nombre:'Ortega Mora, Cristóbal',    emo:'🧒', color:'#d6f5ea' },
+  { n:25, nombre:'Pérez Alvarado, Pilar',     emo:'👧', color:'#ffe0e0' },
+  { n:26, nombre:'Ramos Figueroa, Benjamín',  emo:'🧒', color:'#fff3d0' },
+  { n:27, nombre:'Ríos Contreras, Gonzalo',   emo:'🧒', color:'#d6e8ff' },
+  { n:28, nombre:'Rodríguez Leal, Josefa',    emo:'👧', color:'#ede0ff' },
+  { n:29, nombre:'Soto Parra, Matías',        emo:'🧒', color:'#d6f5ea' },
+  { n:30, nombre:'Torres Campos, Rocío',      emo:'👧', color:'#ffe0e0' },
+  { n:31, nombre:'Vidal Sánchez, Tomás',      emo:'🧒', color:'#fff3d0' },
+  { n:32, nombre:'Zamora Espino, Nicolás',    emo:'🧒', color:'#d6e8ff' },
+];
+
+const DIAS_SEMANA = ['lun','mar','mié','jue','vie'];
+const NOTAS_SAMPLE = [6.5,5.0,6.8,5.5,3.5,4.8,6.2,5.3,6.0,5.7,4.2,6.8,5.1,5.8,4.0,6.3,5.9,3.8,5.4,2.9,5.6,6.1,4.7,6.4,5.0,3.8,5.5,6.0,5.2,4.6,5.8,6.5];
+const ASIST_MAP    = ['P','P','A','P','P','P','T','P','P','P','P','A','P','P','P','P','P','P','P','P','P','P','P','P','P','P','P','P','P','P','P','P'];
+
+/* ═══════════════════════════════════════
+   NOTAS POR ASIGNATURA
+═══════════════════════════════════════ */
+const ASIGNATURAS = {
+  matematicas: { label: 'Matemáticas', emoji: '📘' },
+  historia:    { label: 'Historia', emoji: '🌍' },
+  lenguaje:    { label: 'Lenguaje', emoji: '📗' },
+  ciencias:    { label: 'Ciencias', emoji: '🧪' },
+  ingles:      { label: 'Inglés', emoji: '🌐' },
+  edfisica:    { label: 'Ed. Física', emoji: '⚽' },
+  arte:        { label: 'Arte', emoji: '🎨' },
+  musica:      { label: 'Música', emoji: '🎵' },
+};
+
+// notasDB: objeto que guarda notas por asignatura { asignatura: { num: valor } }
+let notasDB = {};
+ALUMNOS.forEach((a, i) => {
+  notasDB['historia']    = notasDB['historia']    || {};
+  notasDB['historia'][a.n] = NOTAS_SAMPLE[i];
+});
+// Inicializar otras asignaturas con notas vacías
+['matematicas','lenguaje','ciencias','ingles','edfisica','arte','musica'].forEach(asig => {
+  notasDB[asig] = {};
+  ALUMNOS.forEach(a => { notasDB[asig][a.n] = null; });
+});
+
+let currentAsignatura = 'historia';
+
+// notasData apunta al objeto de la asignatura actual
+let notasData = notasDB[currentAsignatura];
+
+/* ═══════════════════════════════════════
+   ASISTENCIA
+═══════════════════════════════════════ */
+let asistData = {};
+ALUMNOS.forEach((a,i) => { asistData[a.n] = ASIST_MAP[i] || 'P'; });
+
+// Guardado real de asistencia
+let asistGuardada = {};
+ALUMNOS.forEach((a,i) => { asistGuardada[a.n] = ASIST_MAP[i] || 'P'; });
+
+let atrasosData = [
+  { alumno:'Contreras Vega, Ignacio', fecha:'13 Jun', llegada:'08:17', minutos:17, motivo:'Sin justificación' },
+  { alumno:'Morales Díaz, Diego',     fecha:'12 Jun', llegada:'08:25', minutos:25, motivo:'Transporte' },
+  { alumno:'Torres Campos, Rocío',    fecha:'10 Jun', llegada:'08:10', minutos:10, motivo:'Trámite familiar' },
+  { alumno:'Ramos Figueroa, Benjamín',fecha:'9 Jun',  llegada:'08:08', minutos:8,  motivo:'Sin justificación' },
+];
+
+let eventosData = [
+  { fecha:'13', mes:'Jun', titulo:'📝 Prueba Historia caps. 5–6', desc:'5° Básico B — Primera hora. Incluye mapa conceptual.', hora:'08:00 hrs', tipo:'prueba' },
+  { fecha:'13', mes:'Jun', titulo:'🤝 Reunión de apoderados', desc:'Sala 5° Básico B — Informe de notas y comportamiento.', hora:'18:30 hrs', tipo:'reunion' },
+  { fecha:'17', mes:'Jun', titulo:'🎒 Útiles: taller de arte', desc:'Traer cartulina A3, témperas y pincel fino.', hora:'', tipo:'utiles' },
+  { fecha:'20', mes:'Jun', titulo:'🎨 Salida pedagógica', desc:'Museo de Historia Natural. Traer autorización firmada y almuerzo.', hora:'08:30 hrs', tipo:'actividad' },
+  { fecha:'27', mes:'Jun', titulo:'🤝 Reunión apoderados 2°', desc:'Segunda reunión del semestre. Entrega de informes parciales.', hora:'18:00 hrs', tipo:'reunion' },
+  { fecha:'29', mes:'Jun', titulo:'🇨🇱 San Pedro y San Pablo', desc:'Feriado nacional — No hay clases.', hora:'', tipo:'feriado' },
+];
+
+// Planificación: items guardados por día
+let planData = {
+  lun: [
+    { tipo:'contenido', desc:'Mat: Fracciones equivalentes', asignatura:'Matemáticas', hora:'' },
+    { tipo:'contenido', desc:'Historia: Civilizaciones antiguas cap.5', asignatura:'Historia', hora:'' },
+    { tipo:'utiles',    desc:'Traer regla y compás', asignatura:'Matemáticas', hora:'' },
+  ],
+  mar: [
+    { tipo:'contenido', desc:'Lenguaje: Comprensión lectora', asignatura:'Lenguaje', hora:'' },
+    { tipo:'contenido', desc:'Ciencias: Sistema solar', asignatura:'Ciencias', hora:'' },
+  ],
+  mie: [
+    { tipo:'contenido', desc:'Mat: Fracciones – ejercicios', asignatura:'Matemáticas', hora:'' },
+    { tipo:'actividad', desc:'Arte: Taller de pintura', asignatura:'Arte', hora:'' },
+    { tipo:'utiles',    desc:'Traer cartulina A3, témperas, pincel', asignatura:'Arte', hora:'' },
+  ],
+  jue: [
+    { tipo:'contenido', desc:'Historia: Repaso caps. 5 y 6', asignatura:'Historia', hora:'' },
+    { tipo:'contenido', desc:'Inglés: Vocabulary unit 4', asignatura:'Inglés', hora:'' },
+    { tipo:'reunion',   desc:'Reunión apoderados 18:30 hrs', asignatura:'', hora:'18:30' },
+  ],
+  vie: [
+    { tipo:'prueba',    desc:'PRUEBA Historia caps. 5–6 · 1ª hora', asignatura:'Historia', hora:'08:00' },
+    { tipo:'contenido', desc:'Lenguaje: Escritura creativa', asignatura:'Lenguaje', hora:'' },
+    { tipo:'utiles',    desc:'Traer diccionario', asignatura:'Lenguaje', hora:'' },
+  ],
+};
+
+const PLAN_EMOJIS = { prueba:'📝', utiles:'🎒', reunion:'🤝', actividad:'🎨', contenido:'📚' };
+const DIAS_NOMBRES = { lun:'Lunes 9', mar:'Martes 10', mie:'Miércoles 11', jue:'Jueves 12', vie:'Viernes 13' };
+
+// Cursos disponibles
+const CURSOS = [
+  { id:'5b', label:'5° Básico B' },
+  { id:'7a', label:'7° Básico A' },
+];
+let currentCurso = '5b';
+
+/* ═══════════════════════════════════════
+   NAVEGACIÓN
+═══════════════════════════════════════ */
+const TITLES = {
+  dashboard: ['Inicio', 'Semana del 9 al 13 de junio, 2025'],
+  cursos:    ['Mis cursos', 'Gestiona tus cursos asignados'],
+  notas:     ['Ingresar notas', '5° Básico B · Historia: Control caps. 5–6'],
+  asistencia:['Asistencia', 'Registro diario de presencia · 5° Básico B'],
+  atrasos:   ['Atrasos', 'Registro de llegadas tarde · 5° Básico B'],
+  planificacion:['Planificación semanal', 'Organiza contenidos, útiles y eventos por día'],
+  eventos:   ['Eventos y avisos', 'Informa a los apoderados con anticipación'],
+  reportes:  ['Resumen del curso', '5° Básico B · Primer semestre 2025'],
+};
+
+function goTo(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  const t = TITLES[id] || [id, ''];
+  document.getElementById('topbar-title').textContent = t[0];
+  document.getElementById('topbar-sub').textContent = t[1];
+
+  // Actualizar el curso en sidebar según la página
+  updateSidebarCurso(id);
+
+  // lazy render
+  if (id === 'notas') { renderNotas(); updateResumenNotas(); }
+  if (id === 'asistencia') { renderAsistLista(); renderHistorial(); }
+  if (id === 'atrasos') renderAtrasos();
+  if (id === 'eventos') renderEventos();
+  if (id === 'planificacion') renderPlanificacion();
+}
+
+function updateSidebarCurso(pageId) {
+  const el = document.getElementById('su-class');
+  if (!el) return;
+  // Si estamos viendo el dashboard o cualquier página, mostrar el curso activo
+  el.textContent = CURSOS.find(c => c.id === currentCurso)?.label || '5° Básico B';
+}
+
+/* ═══════════════════════════════════════
+   TABLA NOTAS
+═══════════════════════════════════════ */
+function pilClass(n) {
+  if (n === null) return 'vacia';
+  if (n >= 5.0) return 'buena';
+  if (n >= 4.0) return 'media';
+  return 'mala';
+}
+
+function cambiarAsignatura(asig) {
+  currentAsignatura = asig;
+  notasData = notasDB[asig];
+  const info = ASIGNATURAS[asig] || { label: asig, emoji: '📚' };
+  document.getElementById('notas-card-title').innerHTML =
+    `📝 Ingresar notas — ${info.label}: Control caps. 5–6 <small>Jun 2025 · 5° Básico B</small>`;
+  TITLES.notas[1] = `5° Básico B · ${info.label}: Control caps. 5–6`;
+  document.getElementById('topbar-sub').textContent = TITLES.notas[1];
+  renderNotas();
+  updateResumenNotas();
+}
+
+function renderNotas() {
+  const tbody = document.getElementById('notas-tbody');
+  tbody.innerHTML = ALUMNOS.map(a => {
+    const n = notasData[a.n];
+    const cls = pilClass(n);
+    const val = n !== null ? n.toFixed(1) : '—';
+    return `<tr>
+      <td><span style="color:var(--gris2);font-weight:700;">${String(a.n).padStart(2,'0')}</span></td>
+      <td><div style="display:flex;align-items:center;gap:8px;">
+        <div class="alu-avatar" style="background:${a.color}">${a.emo}</div>
+        <div><div style="font-weight:600;font-size:13px;">${a.nombre}</div></div>
+      </div></td>
+      <td>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <input type="number" min="1" max="7" step="0.1" value="${n !== null ? n : ''}"
+            data-num="${a.n}"
+            style="width:70px;padding:6px 8px;border-radius:8px;border:1.5px solid var(--border);font-family:'Inter',sans-serif;font-weight:700;font-size:14px;outline:none;"
+            onchange="updateNota(${a.n},this.value)"
+            onfocus="this.style.borderColor='var(--azul)'" onblur="this.style.borderColor='var(--border)'">
+          <span class="nota-pill ${cls}" id="pill-${a.n}">${val}</span>
+        </div>
+      </td>
+      <td><input type="text" placeholder="Observación opcional..."
+        style="width:100%;padding:6px 10px;border-radius:8px;border:1.5px solid var(--border);font-family:'Inter',sans-serif;font-size:13px;outline:none;"
+        onfocus="this.style.borderColor='var(--azul)'" onblur="this.style.borderColor='var(--border)'"></td>
+      <td id="estado-${a.n}">${n === null ? '<span class="tag tag-amarillo">Sin nota</span>' : (n >= 4.0 ? '<span class="tag tag-verde">✓ Aprobado</span>' : '<span class="tag tag-rojo">✗ Reprobado</span>')}</td>
+    </tr>`;
+  }).join('');
+}
+
+function updateNota(num, val) {
+  const f = parseFloat(val);
+  notasData[num] = isNaN(f) ? null : Math.max(1, Math.min(7, parseFloat(f.toFixed(1))));
+  // Actualizar pill y estado en tiempo real
+  const n = notasData[num];
+  const pill = document.getElementById('pill-' + num);
+  const estado = document.getElementById('estado-' + num);
+  if (pill) {
+    pill.className = 'nota-pill ' + pilClass(n);
+    pill.textContent = n !== null ? n.toFixed(1) : '—';
+  }
+  if (estado) {
+    estado.innerHTML = n === null
+      ? '<span class="tag tag-amarillo">Sin nota</span>'
+      : (n >= 4.0
+        ? '<span class="tag tag-verde">✓ Aprobado</span>'
+        : '<span class="tag tag-rojo">✗ Reprobado</span>');
+  }
+  updateResumenNotas();
+}
+
+function guardarNotas() {
+  // Leer todos los inputs del tbody y actualizar notasData
+  const inputs = document.querySelectorAll('#notas-tbody input[type=number]');
+  inputs.forEach(inp => {
+    const num = parseInt(inp.getAttribute('data-num'));
+    const f = parseFloat(inp.value);
+    notasData[num] = isNaN(f) ? null : Math.max(1, Math.min(7, parseFloat(f.toFixed(1))));
+    // Actualizar pill y estado
+    const n = notasData[num];
+    const pill = document.getElementById('pill-' + num);
+    const estado = document.getElementById('estado-' + num);
+    if (pill) {
+      pill.className = 'nota-pill ' + pilClass(n);
+      pill.textContent = n !== null ? n.toFixed(1) : '—';
+    }
+    if (estado) {
+      estado.innerHTML = n === null
+        ? '<span class="tag tag-amarillo">Sin nota</span>'
+        : (n >= 4.0
+          ? '<span class="tag tag-verde">✓ Aprobado</span>'
+          : '<span class="tag tag-rojo">✗ Reprobado</span>');
+    }
+  });
+  updateResumenNotas();
+  showToast('✅ Notas guardadas correctamente');
+}
+
+function updateResumenNotas() {
+  const vals = Object.values(notasData).filter(v => v !== null);
+  const total = ALUMNOS.length;
+  const sinNota = total - vals.length;
+  const bajo4 = vals.filter(v => v < 4.0).length;
+  const promedio = vals.length ? (vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1) : '—';
+  const alta = vals.length ? Math.max(...vals).toFixed(1) : '—';
+  const baja = vals.length ? Math.min(...vals).toFixed(1) : '—';
+
+  const el = (id, txt) => { const e = document.getElementById(id); if(e) e.textContent = txt; };
+  el('resumen-promedio', promedio);
+  el('resumen-alta', alta);
+  el('resumen-baja', baja);
+  el('resumen-bajo4', bajo4 + ' alumnos');
+  el('resumen-sinnota', sinNota + ' alumnos');
+}
+
+function fillAllNotes() {
+  ALUMNOS.forEach((a, i) => {
+    if (notasData[a.n] === null) notasData[a.n] = NOTAS_SAMPLE[i];
+  });
+  renderNotas();
+  updateResumenNotas();
+  showToast('✨ Datos de muestra cargados');
+}
+
+/* ═══════════════════════════════════════
+   ASISTENCIA
+═══════════════════════════════════════ */
+function renderAsistLista() {
+  const cont = document.getElementById('asist-lista');
+  cont.innerHTML = ALUMNOS.map(a => {
+    const est = asistData[a.n];
+    return `<div class="alumno-row">
+      <div class="alumno-num">${String(a.n).padStart(2,'0')}</div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div class="alu-avatar" style="background:${a.color}">${a.emo}</div>
+        <div class="alumno-name">${a.nombre}</div>
+      </div>
+      <div class="chip-selector">
+        <span class="chip-sel P${est==='P'?' sel':''}" onclick="setAsist(${a.n},'P',this)">✅ P</span>
+        <span class="chip-sel A${est==='A'?' sel':''}" onclick="setAsist(${a.n},'A',this)">🚫 A</span>
+        <span class="chip-sel T${est==='T'?' sel':''}" onclick="setAsist(${a.n},'T',this)">⏰ T</span>
+      </div>
+      <input type="text" placeholder="Observación..." style="flex:1;padding:5px 8px;border-radius:7px;border:1.5px solid var(--border);font-size:12px;font-family:'Inter',sans-serif;outline:none;"
+        onfocus="this.style.borderColor='var(--azul)'" onblur="this.style.borderColor='var(--border)'">
+    </div>`;
+  }).join('');
+  updateAsistResumen();
+}
+
+function setAsist(num, val, el) {
+  asistData[num] = val;
+  const row = el.closest('.chip-selector');
+  row.querySelectorAll('.chip-sel').forEach(c => c.classList.remove('sel'));
+  el.classList.add('sel');
+  updateAsistResumen();
+}
+
+function guardarAsistencia() {
+  // Guardar estado actual como definitivo
+  Object.assign(asistGuardada, asistData);
+  updateAsistResumen();
+  showToast('✅ Asistencia guardada correctamente');
+}
+
+function marcarTodos(val) {
+  ALUMNOS.forEach(a => asistData[a.n] = val);
+  renderAsistLista();
+}
+
+function updateAsistResumen() {
+  const vals = Object.values(asistData);
+  const p = vals.filter(v=>v==='P').length;
+  const a = vals.filter(v=>v==='A').length;
+  const t = vals.filter(v=>v==='T').length;
+  const tot = vals.length;
+  document.getElementById('n-presente').textContent = p;
+  document.getElementById('n-ausente').textContent = a;
+  document.getElementById('n-atraso').textContent = t;
+  document.getElementById('p-presente').style.width = Math.round(p/tot*100)+'%';
+  document.getElementById('p-ausente').style.width  = Math.round(a/tot*100)+'%';
+  document.getElementById('p-atraso').style.width   = Math.round(t/tot*100)+'%';
+  const pct = Math.round(p/tot*100);
+  const pctEl = document.getElementById('pct-asistencia');
+  if (pctEl) pctEl.textContent = pct + '%';
+}
+
+const HIST_SAMPLE = {
+  1:['P','P','P','P','P'],2:['P','P','A','P','P'],3:['P','T','P','P','P'],
+  4:['P','P','P','P','P'],5:['A','P','P','P','P'],6:['P','P','P','T','P'],
+  7:['T','P','P','P','P'],8:['P','P','P','P','P'],9:['P','P','P','P','P'],
+  10:['P','A','P','P','P'],11:['P','P','P','P','P'],12:['P','P','P','P','P'],
+};
+const EMOJIS_MAP = { P:'✅', A:'🚫', T:'⏰' };
+function renderHistorial() {
+  const tbody = document.getElementById('historial-tbody');
+  tbody.innerHTML = ALUMNOS.slice(0,12).map(a => {
+    const dias = HIST_SAMPLE[a.n] || ['P','P','P','P','P'];
+    const pres = dias.filter(d=>d==='P').length;
+    const pct = Math.round(pres/5*100);
+    const color = pct>=80?'var(--verde-d)':pct>=60?'#a07000':'#d03030';
+    return `<tr>
+      <td><span style="color:var(--gris2);font-weight:700;">${String(a.n).padStart(2,'0')}</span></td>
+      <td><div style="display:flex;align-items:center;gap:7px;">
+        <div class="alu-avatar" style="background:${a.color}">${a.emo}</div>
+        <span style="font-weight:600;font-size:13px;">${a.nombre}</span>
+      </div></td>
+      ${dias.map(d=>`<td style="text-align:center;"><span class="asist-chip chip-${d}" title="${d==='P'?'Presente':d==='A'?'Ausente':'Atraso'}">${EMOJIS_MAP[d]}</span></td>`).join('')}
+      <td><span style="font-weight:700;color:${color};">${pct}%</span></td>
+    </tr>`;
+  }).join('');
+}
+
+/* ═══════════════════════════════════════
+   ATRASOS
+═══════════════════════════════════════ */
+function renderAtrasos() {
+  // Poblar select de alumnos si no tiene opciones reales
+  const sel = document.getElementById('atraso-alumno');
+  if (sel && sel.options.length <= 1) {
+    ALUMNOS.forEach(a => {
+      const opt = document.createElement('option');
+      opt.value = a.nombre;
+      opt.textContent = a.nombre;
+      sel.appendChild(opt);
+    });
+  }
+
+  const tbody = document.getElementById('atrasos-tbody');
+  tbody.innerHTML = atrasosData.map((a,i) => `<tr>
+    <td><div style="font-weight:600;">${a.alumno}</div></td>
+    <td>${a.fecha}</td>
+    <td style="font-weight:700;color:#a07000;">${a.llegada}</td>
+    <td><span class="tag tag-rojo">${a.minutos} min</span></td>
+    <td>${a.motivo}</td>
+    <td>
+      <button class="btn btn-outline btn-sm" onclick="deleteAtraso(${i})">🗑</button>
+    </td>
+  </tr>`).join('');
+}
+
+function addAtraso() {
+  const alumnoSel = document.getElementById('atraso-alumno');
+  const fechaInp  = document.getElementById('atraso-fecha');
+  const horaInp   = document.getElementById('atraso-hora');
+  const minutosInp= document.getElementById('atraso-minutos');
+  const motivoSel = document.getElementById('atraso-motivo');
+
+  const alumno = alumnoSel ? alumnoSel.value : '';
+  if (!alumno) { showToast('⚠️ Selecciona un alumno'); return; }
+
+  // Formatear fecha
+  let fechaStr = 'Hoy';
+  if (fechaInp && fechaInp.value) {
+    const d = new Date(fechaInp.value + 'T12:00:00');
+    const meses = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+    fechaStr = d.getDate() + ' ' + meses[d.getMonth()];
+  }
+
+  const hora = horaInp && horaInp.value ? horaInp.value : '08:00';
+  const minutos = minutosInp && minutosInp.value ? parseInt(minutosInp.value) : 0;
+  const motivo = motivoSel ? motivoSel.value : 'Sin justificación';
+
+  atrasosData.unshift({ alumno, fecha: fechaStr, llegada: hora, minutos, motivo });
+  renderAtrasos();
+  showToast('⏰ Atraso registrado para ' + alumno);
+}
+
+function deleteAtraso(i) {
+  atrasosData.splice(i,1);
+  renderAtrasos();
+  showToast('🗑 Registro eliminado');
+}
+
+/* ═══════════════════════════════════════
+   PLANIFICACIÓN SEMANAL
+═══════════════════════════════════════ */
+function renderPlanificacion() {
+  const daysOrder = ['lun','mar','mie','jue','vie'];
+  daysOrder.forEach(dia => {
+    const body = document.getElementById('plan-body-' + dia);
+    if (!body) return;
+    // Mantener solo el botón agregar y los items dinámicos
+    const btn = body.querySelector('.plan-add-btn');
+    body.innerHTML = '';
+    (planData[dia] || []).forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'plan-item ' + item.tipo;
+      div.innerHTML = `<span class="plan-item-icon">${PLAN_EMOJIS[item.tipo] || '📌'}</span><span>${item.desc}${item.hora ? ' · ' + item.hora : ''}</span>`;
+      body.appendChild(div);
+    });
+    if (btn) body.appendChild(btn);
+    else {
+      const nb = document.createElement('button');
+      nb.className = 'plan-add-btn';
+      nb.setAttribute('onclick', `openModal('modal-plan');document.getElementById('plan-dia').value='${dia}'`);
+      nb.textContent = '+ Agregar';
+      body.appendChild(nb);
+    }
+  });
+  renderUtilesTabla();
+}
+
+function renderUtilesTabla() {
+  const tbody = document.getElementById('utiles-tbody');
+  if (!tbody) return;
+  const diasOrder = ['lun','mar','mie','jue','vie'];
+  const utiles = [];
+  diasOrder.forEach(dia => {
+    (planData[dia] || []).forEach(item => {
+      if (item.tipo === 'utiles') {
+        utiles.push({ dia: DIAS_NOMBRES[dia], asig: item.asignatura || '—', desc: item.desc });
+      }
+    });
+  });
+  // Mantener filas originales + nuevas
+  const originales = [
+    { dia:'Lunes 9',     asig:'Matemáticas', desc:'Regla y compás',              tag:'tag-azul' },
+    { dia:'Miércoles 11',asig:'Arte',         desc:'Cartulina A3, témperas, pincel', tag:'' },
+    { dia:'Viernes 13',  asig:'Lenguaje',     desc:'Diccionario',                tag:'tag-verde' },
+  ];
+  // Combinar: filtrar las originales que no están en planData (para no duplicar)
+  const planDescriptions = utiles.map(u => u.desc);
+  const originalesUnicas = originales.filter(o => !planDescriptions.includes(o.desc));
+  const todasFilas = [...originalesUnicas, ...utiles];
+
+  tbody.innerHTML = todasFilas.map(u => {
+    const tagColor = u.tag || 'tag-azul';
+    return `<tr>
+      <td><strong>${u.dia}</strong></td>
+      <td><span class="tag ${tagColor}">${u.asig}</span></td>
+      <td>${u.desc}</td>
+      <td>32 / 32 ✅</td>
+      <td><span class="tag tag-verde">Enviado</span></td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--gris2);padding:20px;">No hay útiles registrados esta semana</td></tr>';
+}
+
+function agregarPlanItem() {
+  const dia    = document.getElementById('plan-dia').value;
+  const tipo   = document.getElementById('plan-tipo').value;
+  const desc   = document.getElementById('plan-desc').value.trim();
+  const asig   = document.getElementById('plan-asignatura').value;
+  const hora   = document.getElementById('plan-hora').value;
+
+  if (!desc) { showToast('⚠️ Escribe una descripción'); return; }
+
+  planData[dia] = planData[dia] || [];
+  planData[dia].push({ tipo, desc, asignatura: asig || '—', hora });
+
+  closeModal('modal-plan');
+  renderPlanificacion();
+  showToast('📅 Actividad agregada al ' + DIAS_NOMBRES[dia]);
+
+  // Limpiar form
+  document.getElementById('plan-desc').value = '';
+  document.getElementById('plan-hora').value = '';
+}
+
+/* ═══════════════════════════════════════
+   EVENTOS
+═══════════════════════════════════════ */
+const TIPO_COLORS = {
+  prueba:   { bg:'var(--rojo-bg)',    brd:'var(--rojo)',    tag:'tag-rojo',    label:'Prueba' },
+  reunion:  { bg:'var(--morado-bg)',  brd:'var(--morado)',  tag:'tag-morado',  label:'Reunión' },
+  utiles:   { bg:'var(--amarillo-bg)',brd:'var(--amarillo)',tag:'tag-amarillo',label:'Útiles' },
+  actividad:{ bg:'var(--verde-bg)',   brd:'var(--verde)',   tag:'tag-verde',   label:'Actividad' },
+  feriado:  { bg:'var(--azul-bg)',    brd:'var(--azul)',    tag:'tag-azul',    label:'Feriado' },
+  aviso:    { bg:'var(--gris1)',      brd:'var(--gris2)',   tag:'',            label:'Aviso' },
+};
+
+function renderEventos() {
+  const lista = document.getElementById('eventos-lista');
+  lista.innerHTML = eventosData.map((e,i) => {
+    const c = TIPO_COLORS[e.tipo] || TIPO_COLORS.aviso;
+    return `<div style="background:${c.bg};border-radius:12px;padding:14px 16px;border-left:4px solid ${c.brd};display:flex;gap:12px;align-items:flex-start;">
+      <div style="text-align:center;min-width:42px;background:rgba(255,255,255,0.7);border-radius:10px;padding:6px 4px;">
+        <div style="font-size:18px;font-weight:900;">${e.fecha}</div>
+        <div style="font-size:9px;font-weight:800;color:var(--gris2);text-transform:uppercase;">${e.mes}</div>
+      </div>
+      <div style="flex:1;">
+        <div style="font-size:14px;font-weight:700;">${e.titulo}</div>
+        <div style="font-size:12px;color:var(--gris2);margin-top:3px;">${e.desc}</div>
+        ${e.hora ? `<div style="font-size:12px;font-weight:600;color:var(--azul-d);margin-top:4px;">🕐 ${e.hora}</div>` : ''}
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+        <span class="tag ${c.tag}">${c.label}</span>
+        <button class="btn btn-outline btn-sm" onclick="deleteEvento(${i})">🗑</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function addEvento() {
+  const tipo    = document.getElementById('ev-tipo')?.value || 'aviso';
+  const titulo  = document.getElementById('ev-titulo')?.value.trim() || '';
+  const fechaRaw= document.getElementById('ev-fecha')?.value || '';
+  const horaRaw = document.getElementById('ev-hora')?.value || '';
+  const desc    = document.getElementById('ev-desc')?.value.trim() || '';
+
+  if (!titulo) { showToast('⚠️ Escribe un título para el evento'); return; }
+
+  let fechaDia = '—', fechaMes = '—';
+  if (fechaRaw) {
+    const d = new Date(fechaRaw + 'T12:00:00');
+    const meses = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+    fechaDia = String(d.getDate());
+    fechaMes = meses[d.getMonth()];
+  }
+
+  const horaFmt = horaRaw ? horaRaw + ' hrs' : '';
+  const info = TIPO_COLORS[tipo] || TIPO_COLORS.aviso;
+
+  eventosData.unshift({
+    fecha: fechaDia,
+    mes: fechaMes,
+    titulo,
+    desc: desc || info.label,
+    hora: horaFmt,
+    tipo,
+  });
+  renderEventos();
+  showToast('📤 Evento publicado: ' + titulo);
+
+  // Limpiar campos
+  if (document.getElementById('ev-titulo')) document.getElementById('ev-titulo').value = '';
+  if (document.getElementById('ev-hora'))   document.getElementById('ev-hora').value = '';
+  if (document.getElementById('ev-desc'))   document.getElementById('ev-desc').value = '';
+}
+
+function deleteEvento(i) {
+  eventosData.splice(i,1);
+  renderEventos();
+  showToast('🗑 Evento eliminado');
+}
+
+/* ═══════════════════════════════════════
+   CURSOS - cambio de curso activo
+═══════════════════════════════════════ */
+function seleccionarCurso(id) {
+  currentCurso = id;
+  const curso = CURSOS.find(c => c.id === id);
+  const el = document.getElementById('su-class');
+  if (el && curso) el.textContent = curso.label;
+}
+
+/* ═══════════════════════════════════════
+   MODAL
+═══════════════════════════════════════ */
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
+});
+
+/* ═══════════════════════════════════════
+   TOAST
+═══════════════════════════════════════ */
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+/* ═══════════════════════════════════════
+   INIT
+═══════════════════════════════════════ */
+// Poblar select de alumnos en atrasos al inicio
+window.addEventListener('DOMContentLoaded', () => {
+  const sel = document.getElementById('atraso-alumno');
+  if (sel) {
+    ALUMNOS.forEach(a => {
+      const opt = document.createElement('option');
+      opt.value = a.nombre;
+      opt.textContent = a.nombre;
+      sel.appendChild(opt);
+    });
+  }
+});
+
+renderNotas();
+updateResumenNotas();
+renderAsistLista();
+renderHistorial();
+renderAtrasos();
+renderEventos();
+renderPlanificacion();
+</script>
+</body>
+</html>
